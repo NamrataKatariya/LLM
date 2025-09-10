@@ -1,0 +1,102 @@
+ollama pull phi3:mini
+C:\Users\<YourUsername>\.ollama\models
+ollama run phi3:mini
+
+
+import subprocess
+
+prompt = "Tell me a joke about SQL"
+result = subprocess.run(
+    ["ollama", "run", "phi3:mini"],
+    input=prompt,
+    text=True,
+    capture_output=True
+)
+
+print(result.stdout)
+
+
+
+Optional — Copy Model to Another PC Without Internet
+If you want Ollama on another Windows machine completely offline:
+
+Install Ollama on that PC (installer still needed once).
+
+Copy the .ollama\models folder from the first PC to the same location on the second PC.
+
+You can now run ollama run phi3:mini without downloading again.
+
+This is a customer order data set that provides information about purchases made by customers of the input CPG company
+
+###############
+###########637 mb
+ollama pull tinydolphin:1.1b
+ollama run tinydolphin:1.1b
+
+
+############2gb
+ollama pull llama3.2:1b
+ollama run llama3.2:1b
+
+
+
+
+C:\Users\ADMIN>ollama list
+NAME                ID              SIZE      MODIFIED
+tinydolphin:1.1b    0f9dd11f824c    636 MB    11 minutes ago
+phi3:mini           4f2222927938    2.2 GB    12 days ago
+
+C:\Users\ADMIN>ollama rm phi3:mini
+deleted 'phi3:mini'
+
+C:\Users\ADMIN>ollama list
+NAME                ID              SIZE      MODIFIED
+tinydolphin:1.1b    0f9dd11f824c    636 MB    13 minutes ago
+
+C:\Users\ADMIN>
+
+################ AI agents 
+
+Instead of one big script, you can treat each phase as an agent with tools:
+
+Metadata Agent → parse input JSON & enrich missing descriptions.
+
+Retriever Agent → use vector DB.
+
+Reranker Agent → apply heuristics + LLM fallback.
+
+Validator Agent → enforce rules.
+
+Supervisor agent coordinates them (LangChain, LlamaIndex, or CrewAI style).
+
+Why Use Agents Here?
+
+Your pipeline already mixes rules + embeddings + LLM.
+
+Agents let you separate concerns (retrieval, matching, validation).
+
+Each agent can decide “Do I need LLM?” → saving compute with free/local models.
+
+Easier debugging: logs per agent show where mappings went wrong.
+
+✅ My suggestion: Start by wrapping Step 2 (column mapping) in an agent that first tries
+ heuristics → then retrieval → then LLM only if confidence is low. That’s your biggest cost + complexity hotspot.
+ 
+ 
+ 
+ 
+ Without MCP → Orchestrator calls Python classes directly.
+
+With MCP → Orchestrator (or even an LLM client) calls MCP tools (describe_table, describe_column, retrieve_candidates, rerank_matches).
+
+
+How lang chain can be used to track the runtime logs
+build ai agents with memory
+
+
+
+
+cbi_neo_147692
+Cbi_neo_147692@5678
+
+
